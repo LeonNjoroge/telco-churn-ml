@@ -1,5 +1,7 @@
 import pandas as pd
 
+from sklearn.model_selection import train_test_split
+
 # combine 2 data sets into single dataset with continuous index
 full_data = pd.concat([pd.read_csv("./data/churn-bigml-80.csv"), pd.read_csv("./data/churn-bigml-20.csv")],ignore_index=True)
 
@@ -16,6 +18,14 @@ def get_data_overview(data):
     # Count the duplicates with full_data.duplicated().sum().
     print(data.duplicated().sum())
 
-    
-get_data_overview(full_data)
+### Turn off get data function
+#get_data_overview(full_data)
 
+
+# Split the data into training and testing sets ( Stratified by churn column)   
+X = full_data.drop(columns=["Churn"])
+y = full_data["Churn"]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+
+print("Training set shape:", X_train.shape)
+print("Testing set shape:", X_test.shape)
