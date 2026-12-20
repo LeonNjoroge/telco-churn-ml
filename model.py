@@ -1,0 +1,12 @@
+import pandas as pd
+
+# combine 2 data sets into single dataset with continuous index
+full_data = pd.concat([pd.read_csv("./data/churn-bigml-80.csv"), pd.read_csv("./data/churn-bigml-20.csv")],ignore_index=True)
+
+pd.set_option("display.max_columns", None)
+pd.set_option("display.width", 200)
+
+full_data.info()                                  # types and missing values, all 20 columns
+print(full_data.describe())                       # number columns
+print(full_data.describe(exclude="number"))       # text and True/False columns
+print(full_data[full_data["Total day minutes"] == 0])
