@@ -21,5 +21,16 @@
 | Day and night call counts look weak | Leavers and stayers both average about 100 | Test with and without |
 
 ## Model results
+Training data only. Model scores are averages from 5-fold cross-validation. The rules were scored on the whole training set.
+
 | Model | Validation score | Notes |
 |---|---|---|
+| Always "stays" | F1 0.00 | Accuracy 85.5%, recall 0%. Shows that accuracy is misleading here |
+| Simple rule: total bill above 68 | F1 0.42 | Precision 36%, recall 50% |
+| Two combined rules | F1 0.62 | Precision 57%, recall 68%. Found in this same data, so probably optimistic |
+| Logistic regression | F1 0.292 | Precision 56%, recall 20%. Too simple for the jumps and combinations |
+| Logistic regression with `Region` | F1 0.290 | No improvement, so `Region` was dropped |
+| Decision tree, depth 5 | F1 0.895 | Precision 97%, recall 83%. F1 falls to 0.747 without `Total charge` |
+| Decision tree, no depth limit | F1 0.809 | Training F1 is 1.0, so it overfits |
+| Random forest, 300 trees | F1 0.906 | Precision 99%, recall 84%. Hard to explain |
+| **Tuned tree, depth 5, at least 10 per group** | **F1 0.907** | Precision 100%, recall 83%. Ties with the forest and is easier to explain |

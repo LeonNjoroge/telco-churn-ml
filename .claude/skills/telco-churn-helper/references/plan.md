@@ -1,6 +1,6 @@
 # Project plan and progress
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Goal
 
@@ -8,25 +8,27 @@ Predict which customers are likely to leave, then use the same model to decide w
 
 ## Current position
 
-**Stage 5: explore the training data.**
+**Stage 8b: choose a cut-off.** Exploration is in `explore.ipynb`; the baseline, features and models are in `modelling.ipynb`. All model scores are in `findings.md`.
+
+Final model so far: `final_model`, a decision tree with `max_depth=5` and `min_samples_leaf=10`. Cross-validated F1 is 0.907 (precision 100%, recall 83%), level with a random forest at 0.906 and easier to explain. Shuffled labels gave an F1 of about 0 for the depth 5 tree, so the scoring itself does not leak. Leakage over time cannot be ruled out, because the data has no dates.
 
 Next steps:
 
-1. Join `X_train` and `y_train` into one table for exploring.
-2. Compare churn rates across the categories, then compare the number columns for customers who left and stayed.
+1. Compare cut-offs using `cross_val_predict` with `predict_proba` on the training data, and choose one.
+2. Fit `final_model` on all the training data, then run the final test once, applying `add_features` to `X_test`.
 
 ## Stages
 
 | # | Stage | Status | Done when |
 |---|---|---|---|
-| 1 | Frame the problem | Partly done | The target, user, costlier mistake and metric are written down |
+| 1 | Frame the problem | Done | The target, user, costlier mistake and metric are written down |
 | 2 | Get the data | Done | It loads, and the meaning of a row is clear |
 | 3 | Clean the basics | Done | Missing values, types and duplicates are checked |
 | 4 | Split | Done | The stratified split is made and checked |
-| 5 | Explore (training data only) | Next | Likely useful features and problems are listed in `findings.md` |
-| 6 | Baseline | To do | A `DummyClassifier` score is recorded |
-| 7 | Preprocess and engineer features | To do | Every step that learns from data is inside a `Pipeline` |
-| 8 | Train, compare and tune | To do | A model is chosen by cross-validation |
+| 5 | Explore (training data only) | Done | Likely useful features and problems are listed in `findings.md` |
+| 6 | Baseline | Done | A `DummyClassifier` score is recorded |
+| 7 | Preprocess and engineer features | Done | Every step that learns from data is inside a `Pipeline` |
+| 8 | Train, compare and tune | In progress | A model is chosen by cross-validation |
 | 9 | Final test | To do | One test score is reported beside the baseline |
 | 10 | Save, use and document | To do | The saved pipeline predicts for a new customer, and a README explains the project |
 
@@ -59,13 +61,14 @@ Next steps:
 | Make churn classification the core project | It covers the most stages and has a ready-made target |
 | Combine the two supplied files and split again | To practise stratified sampling |
 | Keep the two customers with 0 day minutes | Their day calls and charge are also 0, so they look real |
-| Treat `Area code` as a category | It is a label with 3 values, not a quantity |
+| Drop `Area code` | Churn is 14% to 15% in all three, and every state uses all three codes |
+| Drop `State` and `Region` | `State` groups are too small to trust; `Region` did not improve F1 (0.290 with it, 0.292 without) |
+| Compare models with F1, and report precision and recall beside it | Accuracy misleads here: always "stays" scores 85.5% |
+| Lean towards fewer false alarms when choosing the threshold | Leon's view: an offer does not guarantee that a customer stays |
+| Replace the four charge columns with `Total charge` | They repeat the minutes, while the total separates leavers better |
+| Use the tuned decision tree | It ties with the random forest and is easier to explain |
 | Keep findings in one `findings.md` | It records conclusions and reasons; code can regenerate raw statistics |
 
 ## Open questions for Leon
 
-- Which mistake is worse: missing a customer who leaves, or contacting one who would have stayed?
-- Would 86% accuracy be impressive here? (2,850 of 3,333 customers stayed.)
-- Which metric should choose the model?
-- Will exploration happen in a notebook or stay in `model.py`? A notebook was recommended.
 - Does the dataset's licence on Kaggle allow the data files to be in a public repo?
