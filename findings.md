@@ -9,6 +9,7 @@
 | Area code is a label | Only 3 values, stored as a number | Treat as a category |
 | Charges repeat minutes | Day charge = day minutes x 0.17 | Decide after exploring |
 | Classes are uneven | 2,850 of 3,333 stayed | Stratify the split |
+| Stratified split worked | Train: 2,666 rows, 14.48% churn. Test: 667 rows, 14.54% churn | Keep this split (`random_state=42`) and explore the training set only |
 
 ## Model results
 | Model | Validation score | Notes |
