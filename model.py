@@ -7,9 +7,15 @@ pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 200)
 
 
-# get data around the data iteslf
-full_data.info()                                  # types and missing values, all 20 columns
-print(full_data.describe())                       # number columns
-print(full_data.describe(exclude="number"))       # text and True/False columns
-# Count the duplicates with full_data.duplicated().sum().
-print(full_data.duplicated().sum())
+# get data around the data iteslf ( Data confirmed as clean)
+
+def get_data_overview(data):
+    data.info()                                  # types and missing values, all 20 columns
+    print(data.describe())                       # number columns
+    print(data.describe(exclude="number"))       # text and True/False columns
+    # Count the duplicates with full_data.duplicated().sum().
+    print(data.duplicated().sum())
+
+    
+get_data_overview(full_data)
+
