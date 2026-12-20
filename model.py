@@ -16,7 +16,7 @@ def get_data_overview(data):
     print(data.describe())                       # number columns
     print(data.describe(exclude="number"))       # text and True/False columns
     # Count the duplicates with full_data.duplicated().sum().
-    print(data.duplicated().sum())
+    print("Duplicates:",data.duplicated().sum())
 
 ### Turn off get data function
 #get_data_overview(full_data)
@@ -34,3 +34,6 @@ X_train, X_test, y_train, y_test = run_stratified_split(full_data)
 
 print("Training set shape:", X_train.shape)
 print("Testing set shape:", X_test.shape)
+
+print(y_train.value_counts(normalize=True))
+print(y_test.value_counts(normalize=True))
