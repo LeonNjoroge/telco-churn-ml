@@ -34,3 +34,8 @@ Training data only. Model scores are averages from 5-fold cross-validation. The 
 | Decision tree, no depth limit | F1 0.809 | Training F1 is 1.0, so it overfits |
 | Random forest, 300 trees | F1 0.906 | Precision 99%, recall 84%. Hard to explain |
 | **Tuned tree, depth 5, at least 10 per group** | **F1 0.907** | Precision 100%, recall 83%. Ties with the forest and is easier to explain |
+
+## Final test (run once, 667 unseen customers)
+| Model | F1 | Notes |
+|---|---|---|
+| Tuned tree, cut-off 0.5 | 0.934 | Precision 100%, recall 87.6%. Caught 85 of 97 leavers, no false alarms |
