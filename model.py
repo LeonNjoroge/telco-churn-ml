@@ -22,10 +22,15 @@ def get_data_overview(data):
 #get_data_overview(full_data)
 
 
-# Split the data into training and testing sets ( Stratified by churn column)   
-X = full_data.drop(columns=["Churn"])
-y = full_data["Churn"]
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+# Split the data into training and testing sets ( Stratified by churn column) 
+
+def run_stratified_split(data):
+    X = data.drop(columns=["Churn"])
+    y = data["Churn"]
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+    return X_train, X_test, y_train, y_test
+
+X_train, X_test, y_train, y_test = run_stratified_split(full_data)
 
 print("Training set shape:", X_train.shape)
 print("Testing set shape:", X_test.shape)
