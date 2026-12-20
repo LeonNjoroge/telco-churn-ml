@@ -8,14 +8,18 @@ Predict which customers are likely to leave, then use the same model to decide w
 
 ## Current position
 
-**Stage 8b: choose a cut-off.** Exploration is in `explore.ipynb`; the baseline, features and models are in `modelling.ipynb`. All model scores are in `findings.md`.
+**Stage 9b: explain the model, then stage 10.** Exploration is in `explore.ipynb`; the baseline, features, models and final test are in `modelling.ipynb`.
 
-Final model so far: `final_model`, a decision tree with `max_depth=5` and `min_samples_leaf=10`. Cross-validated F1 is 0.907 (precision 100%, recall 83%), level with a random forest at 0.906 and easier to explain. Shuffled labels gave an F1 of about 0 for the depth 5 tree, so the scoring itself does not leak. Leakage over time cannot be ruled out, because the data has no dates.
+Final test (run once, do not repeat to tune): F1 0.934, precision 100%, recall 87.6%, accuracy 98.2% on 667 customers. It caught 85 of 97 leavers with no false alarms. The cross-validated F1 was 0.907, so the model holds up on new data. `final_model` is a decision tree with `max_depth=5`, `min_samples_leaf=10` and the default cut-off of 0.5.
+
+Cautions: the data may be simulated because its patterns are so tidy, and it has no dates, so leakage over time cannot be ruled out.
 
 Next steps:
 
-1. Compare cut-offs using `cross_val_predict` with `predict_proba` on the training data, and choose one.
-2. Fit `final_model` on all the training data, then run the final test once, applying `add_features` to `X_test`.
+1. Record the final test in `findings.md`.
+2. Use permutation importance to see which features the model relies on.
+3. Save the model. `add_features` is not part of the pipeline, so it must be saved or shared with it.
+4. Add the results to `README.md`.
 
 ## Stages
 
@@ -28,9 +32,9 @@ Next steps:
 | 5 | Explore (training data only) | Done | Likely useful features and problems are listed in `findings.md` |
 | 6 | Baseline | Done | A `DummyClassifier` score is recorded |
 | 7 | Preprocess and engineer features | Done | Every step that learns from data is inside a `Pipeline` |
-| 8 | Train, compare and tune | In progress | A model is chosen by cross-validation |
-| 9 | Final test | To do | One test score is reported beside the baseline |
-| 10 | Save, use and document | To do | The saved pipeline predicts for a new customer, and a README explains the project |
+| 8 | Train, compare and tune | Done | A model is chosen by cross-validation |
+| 9 | Final test | Done | One test score is reported beside the baseline |
+| 10 | Save, use and document | Next | The saved pipeline predicts for a new customer, and a README explains the project |
 
 ## What each remaining stage involves
 
@@ -66,6 +70,7 @@ Next steps:
 | Compare models with F1, and report precision and recall beside it | Accuracy misleads here: always "stays" scores 85.5% |
 | Lean towards fewer false alarms when choosing the threshold | Leon's view: an offer does not guarantee that a customer stays |
 | Replace the four charge columns with `Total charge` | They repeat the minutes, while the total separates leavers better |
+| Use a cut-off of 0.5 | On the training data, lower cut-offs add false alarms and catch at most 5 more leavers |
 | Use the tuned decision tree | It ties with the random forest and is easier to explain |
 | Keep findings in one `findings.md` | It records conclusions and reasons; code can regenerate raw statistics |
 
