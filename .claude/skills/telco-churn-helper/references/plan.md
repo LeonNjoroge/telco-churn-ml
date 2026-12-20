@@ -8,14 +8,12 @@ Predict which customers are likely to leave, then use the same model to decide w
 
 ## Current position
 
-**Finishing stage 3, then stage 4.**
+**Stage 5: explore the training data.**
 
 Next steps:
 
-1. Record the duplicate count in `findings.md` (`model.py` already prints it).
-2. Create `X` (everything except `Churn`) and `y` (`Churn`).
-3. Do the stratified split, then check the shapes and the churn rate in `y_train` and `y_test`. Expect 2,666 and 667 rows, with about 14.5% churn in each.
-4. Optional experiment: split with five different `random_state` values, with and without `stratify`, and compare the test churn rates.
+1. Join `X_train` and `y_train` into one table for exploring.
+2. Compare churn rates across the categories, then compare the number columns for customers who left and stayed.
 
 ## Stages
 
@@ -23,9 +21,9 @@ Next steps:
 |---|---|---|---|
 | 1 | Frame the problem | Partly done | The target, user, costlier mistake and metric are written down |
 | 2 | Get the data | Done | It loads, and the meaning of a row is clear |
-| 3 | Clean the basics | Nearly done | Missing values, types and duplicates are checked |
-| 4 | Split | Next | The stratified split is made and checked |
-| 5 | Explore (training data only) | To do | Likely useful features and problems are listed in `findings.md` |
+| 3 | Clean the basics | Done | Missing values, types and duplicates are checked |
+| 4 | Split | Done | The stratified split is made and checked |
+| 5 | Explore (training data only) | Next | Likely useful features and problems are listed in `findings.md` |
 | 6 | Baseline | To do | A `DummyClassifier` score is recorded |
 | 7 | Preprocess and engineer features | To do | Every step that learns from data is inside a `Pipeline` |
 | 8 | Train, compare and tune | To do | A model is chosen by cross-validation |
