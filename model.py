@@ -6,7 +6,10 @@ full_data = pd.concat([pd.read_csv("./data/churn-bigml-80.csv"), pd.read_csv("./
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 200)
 
+
+# get data around the data iteslf
 full_data.info()                                  # types and missing values, all 20 columns
 print(full_data.describe())                       # number columns
 print(full_data.describe(exclude="number"))       # text and True/False columns
-print(full_data[full_data["Total day minutes"] == 0])
+# Count the duplicates with full_data.duplicated().sum().
+print(full_data.duplicated().sum())
