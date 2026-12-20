@@ -8,18 +8,17 @@ Predict which customers are likely to leave, then use the same model to decide w
 
 ## Current position
 
-**Stage 9b: explain the model, then stage 10.** Exploration is in `explore.ipynb`; the baseline, features, models and final test are in `modelling.ipynb`.
+**All 10 stages are done.** The model is saved as `churn_model.joblib`, and `predict.py` uses it to score a new customer. Exploration is in `explore.ipynb`; the baseline, features, models and final test are in `modelling.ipynb`.
 
 Final test (run once, do not repeat to tune): F1 0.934, precision 100%, recall 87.6%, accuracy 98.2% on 667 customers. It caught 85 of 97 leavers with no false alarms. The cross-validated F1 was 0.907, so the model holds up on new data. `final_model` is a decision tree with `max_depth=5`, `min_samples_leaf=10` and the default cut-off of 0.5.
 
 Cautions: the data may be simulated because its patterns are so tidy, and it has no dates, so leakage over time cannot be ruled out.
 
-Next steps:
+Optional next steps:
 
-1. Record the final test in `findings.md`.
-2. Use permutation importance to see which features the model relies on.
-3. Save the model. `add_features` is not part of the pipeline, so it must be saved or shared with it.
-4. Add the results to `README.md`.
+1. Add the dataset's Kaggle link to `README.md` and check its licence.
+2. Group customers with K-means, to practise unsupervised learning.
+3. Start a new project with missing values and dates, which this dataset does not have.
 
 ## Stages
 
@@ -34,7 +33,7 @@ Next steps:
 | 7 | Preprocess and engineer features | Done | Every step that learns from data is inside a `Pipeline` |
 | 8 | Train, compare and tune | Done | A model is chosen by cross-validation |
 | 9 | Final test | Done | One test score is reported beside the baseline |
-| 10 | Save, use and document | Next | The saved pipeline predicts for a new customer, and a README explains the project |
+| 10 | Save, use and document | Done | The saved pipeline predicts for a new customer, and a README explains the project |
 
 ## What each remaining stage involves
 
